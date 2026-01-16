@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BOCK Scraper - Results Viewer</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>scrapy spi - Results Viewer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
     <style>
         :root {
             --primary: #6366f1;
@@ -22,9 +24,13 @@
             --gradient-1: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
             --gradient-2: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 100%);
         }
-        
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background: var(--bg-dark);
@@ -32,19 +38,19 @@
             min-height: 100vh;
             overflow-x: hidden;
         }
-        
+
         /* Animated Background */
         .bg-pattern {
             position: fixed;
             inset: 0;
-            background: 
+            background:
                 radial-gradient(circle at 20% 80%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
                 radial-gradient(circle at 80% 20%, rgba(236, 72, 153, 0.15) 0%, transparent 50%),
                 radial-gradient(circle at 40% 40%, rgba(139, 92, 246, 0.1) 0%, transparent 40%);
             pointer-events: none;
             z-index: -1;
         }
-        
+
         /* Loading Screen */
         .loading-screen {
             position: fixed;
@@ -57,9 +63,12 @@
             z-index: 9999;
             transition: opacity 0.5s, visibility 0.5s;
         }
-        
-        .loading-screen.hidden { opacity: 0; visibility: hidden; }
-        
+
+        .loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
         .loader {
             width: 60px;
             height: 60px;
@@ -68,15 +77,19 @@
             border-radius: 50%;
             animation: spin 1s linear infinite;
         }
-        
+
         .loading-text {
             margin-top: 20px;
             color: var(--text-secondary);
             font-size: 0.9rem;
         }
-        
-        @keyframes spin { to { transform: rotate(360deg); } }
-        
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
         /* Header */
         .header {
             position: sticky;
@@ -87,7 +100,7 @@
             border-bottom: 1px solid var(--border);
             padding: 16px 24px;
         }
-        
+
         .header-content {
             max-width: 1400px;
             margin: 0 auto;
@@ -96,14 +109,14 @@
             justify-content: space-between;
             gap: 20px;
         }
-        
+
         .logo {
             display: flex;
             align-items: center;
             gap: 12px;
             text-decoration: none;
         }
-        
+
         .logo-icon {
             width: 40px;
             height: 40px;
@@ -114,7 +127,7 @@
             justify-content: center;
             font-size: 1.2rem;
         }
-        
+
         .logo-text {
             font-size: 1.25rem;
             font-weight: 700;
@@ -122,12 +135,12 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        
+
         .header-actions {
             display: flex;
             gap: 12px;
         }
-        
+
         .btn {
             padding: 10px 20px;
             border-radius: 10px;
@@ -140,28 +153,33 @@
             align-items: center;
             gap: 8px;
         }
-        
+
         .btn-primary {
             background: var(--gradient-1);
             color: white;
         }
-        
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3); }
-        
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+        }
+
         .btn-secondary {
             background: var(--bg-card);
             color: var(--text-primary);
             border: 1px solid var(--border);
         }
-        
-        .btn-secondary:hover { background: rgba(255,255,255,0.1); }
-        
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
         /* Search Bar */
         .search-container {
             flex: 1;
             max-width: 400px;
         }
-        
+
         .search-input {
             width: 100%;
             padding: 12px 16px 12px 44px;
@@ -172,17 +190,17 @@
             font-size: 0.875rem;
             transition: all 0.3s;
         }
-        
+
         .search-input:focus {
             outline: none;
             border-color: var(--primary);
             box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
         }
-        
+
         .search-wrapper {
             position: relative;
         }
-        
+
         .search-icon {
             position: absolute;
             left: 16px;
@@ -190,14 +208,14 @@
             transform: translateY(-50%);
             color: var(--text-secondary);
         }
-        
+
         /* Hero Section */
         .hero {
             padding: 60px 24px;
             text-align: center;
             position: relative;
         }
-        
+
         .hero h1 {
             font-size: clamp(2rem, 5vw, 3.5rem);
             font-weight: 800;
@@ -207,7 +225,7 @@
             -webkit-text-fill-color: transparent;
             animation: fadeInUp 0.6s ease-out;
         }
-        
+
         .hero-meta {
             display: flex;
             justify-content: center;
@@ -216,18 +234,25 @@
             color: var(--text-secondary);
             animation: fadeInUp 0.6s ease-out 0.1s both;
         }
-        
+
         .meta-item {
             display: flex;
             align-items: center;
             gap: 8px;
         }
-        
+
         @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
-        
+
         /* Stats Bar */
         .stats-bar {
             max-width: 1400px;
@@ -237,7 +262,7 @@
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 16px;
         }
-        
+
         .stat-card {
             background: var(--bg-glass);
             backdrop-filter: blur(10px);
@@ -247,12 +272,12 @@
             text-align: center;
             transition: all 0.3s;
         }
-        
+
         .stat-card:hover {
             transform: translateY(-4px);
             border-color: var(--primary);
         }
-        
+
         .stat-value {
             font-size: 2rem;
             font-weight: 700;
@@ -260,13 +285,13 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        
+
         .stat-label {
             color: var(--text-secondary);
             font-size: 0.875rem;
             margin-top: 8px;
         }
-        
+
         /* Filter Bar */
         .filter-bar {
             max-width: 1400px;
@@ -276,7 +301,7 @@
             gap: 12px;
             flex-wrap: wrap;
         }
-        
+
         .filter-chip {
             padding: 8px 16px;
             background: var(--bg-card);
@@ -287,26 +312,27 @@
             cursor: pointer;
             transition: all 0.3s;
         }
-        
-        .filter-chip:hover, .filter-chip.active {
+
+        .filter-chip:hover,
+        .filter-chip.active {
             background: var(--primary);
             color: white;
             border-color: var(--primary);
         }
-        
+
         /* Articles Grid */
         .articles-container {
             max-width: 1400px;
             margin: 0 auto;
             padding: 0 24px 60px;
         }
-        
+
         .articles-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
             gap: 24px;
         }
-        
+
         /* Article Card */
         .article-card {
             background: var(--bg-glass);
@@ -317,44 +343,46 @@
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             animation: fadeInUp 0.5s ease-out both;
         }
-        
+
         .article-card:hover {
             transform: translateY(-8px);
             border-color: var(--primary);
             box-shadow: 0 20px 40px rgba(99, 102, 241, 0.2);
         }
-        
+
         .article-image {
             position: relative;
             height: 220px;
             overflow: hidden;
             cursor: pointer;
         }
-        
+
         .article-image img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             transition: transform 0.5s;
         }
-        
+
         .article-card:hover .article-image img {
             transform: scale(1.1);
         }
-        
+
         .image-overlay {
             position: absolute;
             inset: 0;
-            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 60%);
             opacity: 0;
             transition: opacity 0.3s;
             display: flex;
             align-items: flex-end;
             padding: 20px;
         }
-        
-        .article-card:hover .image-overlay { opacity: 1; }
-        
+
+        .article-card:hover .image-overlay {
+            opacity: 1;
+        }
+
         .zoom-icon {
             position: absolute;
             top: 50%;
@@ -362,7 +390,7 @@
             transform: translate(-50%, -50%);
             width: 50px;
             height: 50px;
-            background: rgba(255,255,255,0.9);
+            background: rgba(255, 255, 255, 0.9);
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -371,9 +399,11 @@
             opacity: 0;
             transition: all 0.3s;
         }
-        
-        .article-card:hover .zoom-icon { opacity: 1; }
-        
+
+        .article-card:hover .zoom-icon {
+            opacity: 1;
+        }
+
         .no-image {
             height: 220px;
             background: linear-gradient(135deg, var(--bg-card) 0%, #2a2a4a 100%);
@@ -383,11 +413,11 @@
             color: var(--text-secondary);
             font-size: 3rem;
         }
-        
+
         .article-content {
             padding: 24px;
         }
-        
+
         .article-title {
             font-size: 1.25rem;
             font-weight: 600;
@@ -398,7 +428,7 @@
             -webkit-box-orient: vertical;
             overflow: hidden;
         }
-        
+
         .article-summary {
             color: var(--text-secondary);
             font-size: 0.9rem;
@@ -409,7 +439,7 @@
             -webkit-box-orient: vertical;
             overflow: hidden;
         }
-        
+
         .article-meta {
             display: flex;
             justify-content: space-between;
@@ -417,14 +447,14 @@
             padding-top: 16px;
             border-top: 1px solid var(--border);
         }
-        
+
         .meta-left {
             display: flex;
             gap: 16px;
             color: var(--text-secondary);
             font-size: 0.8rem;
         }
-        
+
         .read-more {
             color: var(--primary);
             text-decoration: none;
@@ -432,14 +462,16 @@
             font-size: 0.875rem;
             transition: color 0.3s;
         }
-        
-        .read-more:hover { color: var(--secondary); }
-        
+
+        .read-more:hover {
+            color: var(--secondary);
+        }
+
         /* Lightbox Modal */
         .lightbox {
             position: fixed;
             inset: 0;
-            background: rgba(0,0,0,0.95);
+            background: rgba(0, 0, 0, 0.95);
             z-index: 1000;
             display: none;
             align-items: center;
@@ -448,22 +480,25 @@
             opacity: 0;
             transition: opacity 0.3s;
         }
-        
-        .lightbox.active { display: flex; opacity: 1; }
-        
+
+        .lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
         .lightbox-content {
             max-width: 90vw;
             max-height: 90vh;
             position: relative;
         }
-        
+
         .lightbox-content img {
             max-width: 100%;
             max-height: 85vh;
             object-fit: contain;
             border-radius: 8px;
         }
-        
+
         .lightbox-close {
             position: absolute;
             top: -40px;
@@ -474,26 +509,28 @@
             font-size: 2rem;
             cursor: pointer;
         }
-        
+
         .lightbox-caption {
             text-align: center;
             margin-top: 16px;
             color: var(--text-secondary);
         }
-        
+
         /* Article Detail Modal */
         .article-modal {
             position: fixed;
             inset: 0;
-            background: rgba(0,0,0,0.8);
+            background: rgba(0, 0, 0, 0.8);
             z-index: 999;
             display: none;
             overflow-y: auto;
             padding: 40px 20px;
         }
-        
-        .article-modal.active { display: block; }
-        
+
+        .article-modal.active {
+            display: block;
+        }
+
         .modal-content {
             max-width: 900px;
             margin: 0 auto;
@@ -502,36 +539,43 @@
             overflow: hidden;
             animation: modalIn 0.3s ease-out;
         }
-        
+
         @keyframes modalIn {
-            from { opacity: 0; transform: scale(0.95) translateY(20px); }
-            to { opacity: 1; transform: scale(1) translateY(0); }
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
         }
-        
+
         .modal-header {
             position: relative;
             height: 300px;
         }
-        
+
         .modal-header img {
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
-        
+
         .modal-header-overlay {
             position: absolute;
             inset: 0;
             background: linear-gradient(to top, var(--bg-card) 0%, transparent 100%);
         }
-        
+
         .modal-close {
             position: absolute;
             top: 20px;
             right: 20px;
             width: 40px;
             height: 40px;
-            background: rgba(0,0,0,0.5);
+            background: rgba(0, 0, 0, 0.5);
             border: none;
             border-radius: 50%;
             color: white;
@@ -539,19 +583,21 @@
             cursor: pointer;
             transition: all 0.3s;
         }
-        
-        .modal-close:hover { background: var(--primary); }
-        
+
+        .modal-close:hover {
+            background: var(--primary);
+        }
+
         .modal-body {
             padding: 32px;
         }
-        
+
         .modal-title {
             font-size: 2rem;
             font-weight: 700;
             margin-bottom: 16px;
         }
-        
+
         .modal-meta {
             display: flex;
             gap: 24px;
@@ -559,7 +605,7 @@
             color: var(--text-secondary);
             font-size: 0.9rem;
         }
-        
+
         .modal-summary {
             background: rgba(99, 102, 241, 0.1);
             border-left: 4px solid var(--primary);
@@ -567,19 +613,19 @@
             border-radius: 0 12px 12px 0;
             margin-bottom: 24px;
         }
-        
+
         .modal-summary h3 {
             color: var(--primary);
             margin-bottom: 12px;
             font-size: 1rem;
         }
-        
+
         .modal-text {
             color: var(--text-secondary);
             line-height: 1.8;
             white-space: pre-wrap;
         }
-        
+
         .modal-actions {
             display: flex;
             gap: 12px;
@@ -587,7 +633,7 @@
             padding-top: 24px;
             border-top: 1px solid var(--border);
         }
-        
+
         /* Theme Toggle */
         .theme-toggle {
             width: 40px;
@@ -600,9 +646,11 @@
             font-size: 1.2rem;
             transition: all 0.3s;
         }
-        
-        .theme-toggle:hover { background: rgba(255,255,255,0.1); }
-        
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
         /* Toast Notifications */
         .toast-container {
             position: fixed;
@@ -610,7 +658,7 @@
             right: 24px;
             z-index: 1001;
         }
-        
+
         .toast {
             background: var(--bg-card);
             border: 1px solid var(--border);
@@ -622,36 +670,48 @@
             gap: 12px;
             animation: slideIn 0.3s ease-out;
         }
-        
+
         @keyframes slideIn {
-            from { transform: translateX(100%); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
         }
-        
-        .toast.success { border-color: var(--success); }
-        .toast.error { border-color: #ef4444; }
-        
+
+        .toast.success {
+            border-color: var(--success);
+        }
+
+        .toast.error {
+            border-color: #ef4444;
+        }
+
         /* Empty State */
         .empty-state {
             text-align: center;
             padding: 80px 24px;
         }
-        
+
         .empty-icon {
             font-size: 4rem;
             margin-bottom: 24px;
         }
-        
+
         .empty-state h2 {
             margin-bottom: 12px;
             color: var(--text-primary);
         }
-        
+
         .empty-state p {
             color: var(--text-secondary);
             margin-bottom: 24px;
         }
-        
+
         /* Reading Progress */
         .reading-progress {
             position: fixed;
@@ -662,47 +722,73 @@
             z-index: 101;
             transition: width 0.1s;
         }
-        
+
         /* Responsive */
         @media (max-width: 768px) {
-            .header-content { flex-wrap: wrap; }
-            .search-container { order: 3; width: 100%; max-width: none; }
-            .articles-grid { grid-template-columns: 1fr; }
-            .stats-bar { grid-template-columns: repeat(2, 1fr); }
-            .hero h1 { font-size: 1.75rem; }
+            .header-content {
+                flex-wrap: wrap;
+            }
+
+            .search-container {
+                order: 3;
+                width: 100%;
+                max-width: none;
+            }
+
+            .articles-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 1.75rem;
+            }
         }
-        
+
         /* Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: var(--bg-dark); }
-        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
     </style>
 </head>
+
 <body>
     <div class="bg-pattern"></div>
     <div class="reading-progress" id="readingProgress"></div>
-    
+
     <!-- Loading Screen -->
     <div class="loading-screen" id="loadingScreen">
         <div class="loader"></div>
         <p class="loading-text">Loading results...</p>
     </div>
-    
+
     <!-- Header -->
     <header class="header">
         <div class="header-content">
             <a href="/" class="logo">
                 <div class="logo-icon">📰</div>
-                <span class="logo-text">BOCK Results</span>
+                <span class="logo-text">scrapy spi Results</span>
             </a>
-            
+
             <div class="search-container">
                 <div class="search-wrapper">
                     <span class="search-icon">🔍</span>
                     <input type="text" class="search-input" id="searchInput" placeholder="Search articles...">
                 </div>
             </div>
-            
+
             <div class="header-actions">
                 <button class="btn btn-secondary" onclick="exportResults()">📥 Export</button>
                 <button class="btn btn-primary" onclick="window.location.href='/'">← Back</button>
@@ -710,7 +796,7 @@
             </div>
         </div>
     </header>
-    
+
     <!-- Hero Section -->
     <section class="hero" id="heroSection">
         <h1 id="sessionTitle">Scraping Results</h1>
@@ -720,7 +806,7 @@
             <span class="meta-item">📝 <span id="articleCount">0</span> articles</span>
         </div>
     </section>
-    
+
     <!-- Stats Bar -->
     <div class="stats-bar" id="statsBar">
         <div class="stat-card">
@@ -740,7 +826,7 @@
             <div class="stat-label">Min Read Time</div>
         </div>
     </div>
-    
+
     <!-- Filter Bar -->
     <div class="filter-bar">
         <button class="filter-chip active" data-filter="all">All Articles</button>
@@ -748,12 +834,12 @@
         <button class="filter-chip" data-filter="with-summary">With Summary</button>
         <button class="filter-chip" data-filter="verified">Verified</button>
     </div>
-    
+
     <!-- Articles Container -->
     <div class="articles-container">
         <div class="articles-grid" id="articlesGrid"></div>
     </div>
-    
+
     <!-- Lightbox -->
     <div class="lightbox" id="lightbox" onclick="closeLightbox()">
         <div class="lightbox-content" onclick="event.stopPropagation()">
@@ -762,7 +848,7 @@
             <p class="lightbox-caption" id="lightboxCaption"></p>
         </div>
     </div>
-    
+
     <!-- Article Modal -->
     <div class="article-modal" id="articleModal">
         <div class="modal-content">
@@ -791,7 +877,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Toast Container -->
     <div class="toast-container" id="toastContainer"></div>
 
@@ -799,11 +885,11 @@
         let resultsData = null;
         let currentFilter = 'all';
         let currentArticle = null;
-        
+
         // Get session ID from URL
         const urlParams = new URLSearchParams(window.location.search);
         const sessionId = urlParams.get('session') || localStorage.getItem('lastSessionId');
-        
+
         // Initialize
         document.addEventListener('DOMContentLoaded', async () => {
             if (!sessionId) {
@@ -813,12 +899,12 @@
             await loadResults(sessionId);
             setupEventListeners();
         });
-        
+
         async function loadResults(sessionId) {
             try {
                 const response = await fetch(`/get-results/${sessionId}`);
                 if (!response.ok) throw new Error('Failed to load results');
-                
+
                 resultsData = await response.json();
                 renderResults();
                 document.getElementById('loadingScreen').classList.add('hidden');
@@ -827,38 +913,38 @@
                 showEmptyState('Failed to load results');
             }
         }
-        
+
         function renderResults() {
             if (!resultsData || !resultsData.articles.length) {
                 showEmptyState('No articles found');
                 return;
             }
-            
+
             // Update hero
             document.getElementById('sessionTitle').textContent = `Session: ${resultsData.session_id}`;
             document.getElementById('sessionDate').textContent = new Date(resultsData.timestamp).toLocaleDateString();
             document.getElementById('sessionSource').textContent = resultsData.source_url ? new URL(resultsData.source_url).hostname : '-';
             document.getElementById('articleCount').textContent = resultsData.article_count;
-            
+
             // Calculate stats
             let totalImages = 0, totalWords = 0;
             resultsData.articles.forEach(article => {
                 totalImages += article.images.length;
                 totalWords += article.metadata.word_count || 0;
             });
-            
+
             document.getElementById('statArticles').textContent = resultsData.article_count;
             document.getElementById('statImages').textContent = totalImages;
             document.getElementById('statWords').textContent = totalWords.toLocaleString();
             document.getElementById('statReadTime').textContent = Math.ceil(totalWords / 200);
-            
+
             renderArticles(resultsData.articles);
         }
-        
+
         function renderArticles(articles) {
             const grid = document.getElementById('articlesGrid');
             grid.innerHTML = '';
-            
+
             const filtered = articles.filter(article => {
                 if (currentFilter === 'all') return true;
                 if (currentFilter === 'with-images') return article.images.length > 0;
@@ -866,20 +952,20 @@
                 if (currentFilter === 'verified') return article.metadata.is_verified;
                 return true;
             });
-            
+
             filtered.forEach((article, index) => {
                 const card = document.createElement('div');
                 card.className = 'article-card';
                 card.style.animationDelay = `${index * 0.1}s`;
-                
-                const imageHtml = article.images.length > 0 
+
+                const imageHtml = article.images.length > 0
                     ? `<div class="article-image" onclick="openLightbox('${article.images[0].url}', '${article.images[0].caption || article.title}')">
                         <img src="${article.images[0].url}" alt="${article.title}" loading="lazy">
                         <div class="image-overlay"></div>
                         <div class="zoom-icon">🔍</div>
                        </div>`
                     : `<div class="no-image">📄</div>`;
-                
+
                 card.innerHTML = `
                     ${imageHtml}
                     <div class="article-content">
@@ -894,22 +980,22 @@
                         </div>
                     </div>
                 `;
-                
+
                 grid.appendChild(card);
             });
         }
-        
+
         function setupEventListeners() {
             // Search
             document.getElementById('searchInput').addEventListener('input', (e) => {
                 const query = e.target.value.toLowerCase();
-                const filtered = resultsData.articles.filter(a => 
-                    a.title.toLowerCase().includes(query) || 
+                const filtered = resultsData.articles.filter(a =>
+                    a.title.toLowerCase().includes(query) ||
                     (a.content && a.content.toLowerCase().includes(query))
                 );
                 renderArticles(filtered);
             });
-            
+
             // Filters
             document.querySelectorAll('.filter-chip').forEach(chip => {
                 chip.addEventListener('click', () => {
@@ -919,13 +1005,13 @@
                     renderArticles(resultsData.articles);
                 });
             });
-            
+
             // Reading progress
             window.addEventListener('scroll', () => {
                 const progress = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
                 document.getElementById('readingProgress').style.width = `${progress}%`;
             });
-            
+
             // Escape key
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') {
@@ -934,21 +1020,21 @@
                 }
             });
         }
-        
+
         function openLightbox(imageUrl, caption) {
             document.getElementById('lightboxImage').src = imageUrl;
             document.getElementById('lightboxCaption').textContent = caption || '';
             document.getElementById('lightbox').classList.add('active');
         }
-        
+
         function closeLightbox() {
             document.getElementById('lightbox').classList.remove('active');
         }
-        
+
         function openArticle(articleId) {
             currentArticle = resultsData.articles.find(a => a.id === articleId);
             if (!currentArticle) return;
-            
+
             const modal = document.getElementById('articleModal');
             document.getElementById('modalTitle').textContent = currentArticle.title;
             document.getElementById('modalAuthor').textContent = currentArticle.metadata.author || 'Unknown';
@@ -956,29 +1042,29 @@
             document.getElementById('modalReadTime').textContent = currentArticle.metadata.read_time;
             document.getElementById('modalContent').textContent = currentArticle.content;
             document.getElementById('modalSourceLink').href = currentArticle.url;
-            
+
             if (currentArticle.summary) {
                 document.getElementById('modalSummaryBox').style.display = 'block';
                 document.getElementById('modalSummary').textContent = currentArticle.summary;
             } else {
                 document.getElementById('modalSummaryBox').style.display = 'none';
             }
-            
+
             if (currentArticle.images.length > 0) {
                 document.getElementById('modalImage').src = currentArticle.images[0].url;
             } else {
                 document.getElementById('modalImage').src = '';
             }
-            
+
             modal.classList.add('active');
             document.body.style.overflow = 'hidden';
         }
-        
+
         function closeModal() {
             document.getElementById('articleModal').classList.remove('active');
             document.body.style.overflow = '';
         }
-        
+
         function showToast(message, type = 'success') {
             const container = document.getElementById('toastContainer');
             const toast = document.createElement('div');
@@ -987,13 +1073,13 @@
             container.appendChild(toast);
             setTimeout(() => toast.remove(), 3000);
         }
-        
+
         function copyContent() {
             if (!currentArticle) return;
             navigator.clipboard.writeText(currentArticle.content);
             showToast('Content copied to clipboard!');
         }
-        
+
         function downloadArticle() {
             if (!currentArticle) return;
             const blob = new Blob([currentArticle.content], { type: 'text/plain' });
@@ -1005,7 +1091,7 @@
             URL.revokeObjectURL(url);
             showToast('Article downloaded!');
         }
-        
+
         function exportResults() {
             if (!resultsData) return;
             const blob = new Blob([JSON.stringify(resultsData, null, 2)], { type: 'application/json' });
@@ -1017,7 +1103,7 @@
             URL.revokeObjectURL(url);
             showToast('Results exported!');
         }
-        
+
         function showEmptyState(message) {
             document.getElementById('loadingScreen').classList.add('hidden');
             document.getElementById('articlesGrid').innerHTML = `
@@ -1029,10 +1115,11 @@
                 </div>
             `;
         }
-        
+
         function toggleTheme() {
             showToast('Theme toggle coming soon!');
         }
     </script>
 </body>
+
 </html>

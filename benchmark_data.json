@@ -1,0 +1,171 @@
+{
+  "timestamp": "2025-12-15T11:08:56.202091",
+  "models": [
+    "bart",
+    "pegasus"
+  ],
+  "articles": [
+    {
+      "title": "'Person of interest' detained over Brown University shooting to be released, officials say",
+      "source": "bbc.com",
+      "original_char_count": 3656,
+      "original_word_count": 613,
+      "url": "https://www.bbc.com/news/articles/ckg9ll6jpl0o",
+      "model_outputs": {
+        "bart": {
+          "summary": "'Person of interest' detained over Brown University shooting to be released, officials say. Police Chief Col Oscar Perez said there was not enough evidence to prosecute the detained person. Two people were killed and nine others injured after a gunman opened fire at the Ivy League university in Rhode Island.",
+          "time_taken": 30.96,
+          "summary_char_count": 309,
+          "summary_word_count": 50,
+          "compression_ratio": 0.0845,
+          "novelty_score": 12.24,
+          "words_per_sec": 1.61
+        },
+        "pegasus": {
+          "summary": "Officials say there is not enough evidence to prosecute person detained by police .<n> Providence Police Chief Col Oscar Perez said person will be released shortly .<n>Two people were killed and nine injured after a gunman opened fire on Saturday .<n>CCTV footage of the suspect was released on the day of the attack .",
+          "time_taken": 40.507,
+          "summary_char_count": 318,
+          "summary_word_count": 54,
+          "compression_ratio": 0.087,
+          "novelty_score": 38.46,
+          "words_per_sec": 1.33
+        }
+      }
+    },
+    {
+      "title": "The Other Bennet Sister cast on why we love Austen",
+      "source": "bbc.com",
+      "original_char_count": 5443,
+      "original_word_count": 915,
+      "url": "https://www.bbc.com/news/articles/cjwy9e2z5dvo",
+      "model_outputs": {
+        "bart": {
+          "summary": "The Other Bennet Sister is a new BBC drama based on Jane Austen's Pride and Prejudice. It follows the Bennet family's middle sister, Mary, as she becomes a governess. Screenwriter Sarah Quintrell says Mary is an \"atypical period drama heroine\" Actress Ella Bruccoleri says Mary's story is more relevant than ever.",
+          "time_taken": 38.2376,
+          "summary_char_count": 313,
+          "summary_word_count": 51,
+          "compression_ratio": 0.0575,
+          "novelty_score": 32.0,
+          "words_per_sec": 1.33
+        },
+        "pegasus": {
+          "summary": "The Other Bennet Sister is a new BBC drama based on the novel of the same name .<n>It centres on the Bennet family's middle sister, Mary, as she becomes a governess .<n>Mary's coming-of-age story and journey to self-acceptance is more relevant than ever .",
+          "time_taken": 52.3399,
+          "summary_char_count": 255,
+          "summary_word_count": 44,
+          "compression_ratio": 0.0468,
+          "novelty_score": 21.43,
+          "words_per_sec": 0.84
+        }
+      }
+    },
+    {
+      "title": "Why Korean food is surging in popularity in the UK",
+      "source": "bbc.com",
+      "original_char_count": 7528,
+      "original_word_count": 1292,
+      "url": "https://www.bbc.com/news/articles/cm2vx07lj08o",
+      "model_outputs": {
+        "bart": {
+          "summary": "Kimchi - sharp, funky, fermented cabbage - has become a kind of shorthand for Korean food in the UK. It's part of what appears to be a growing trend of bringing Korean food further into the British mainstream. Searches for \"Korean BBQ\" on Waitrose's website are up more than 60% year on year.",
+          "time_taken": 34.0392,
+          "summary_char_count": 292,
+          "summary_word_count": 53,
+          "compression_ratio": 0.0388,
+          "novelty_score": 5.88,
+          "words_per_sec": 1.56
+        },
+        "pegasus": {
+          "summary": "Kimchi has become a shorthand for Korean food in the UK .<n>It's part of a growing trend of bringing Korean food further into the mainstream .<n>Interest in Korean food didn't just happen overnight - it's driven by curiosity .<n>Fermented foods, such as kimchi, have become mainstream .",
+          "time_taken": 44.7712,
+          "summary_char_count": 286,
+          "summary_word_count": 47,
+          "compression_ratio": 0.038,
+          "novelty_score": 31.82,
+          "words_per_sec": 1.05
+        }
+      }
+    },
+    {
+      "title": "Aishwarya Rai Bachchan CLARIFIES daughter Aaradhya Bachchan is not on social media: 'Some well-wisher made it I guess for the love of me, my husband, but that isn't her' | - The Times of India",
+      "source": "timesofindia.indiatimes.com",
+      "original_char_count": 3318,
+      "original_word_count": 558,
+      "url": "https://timesofindia.indiatimes.com/entertainment/hindi/bollywood/news/aishwarya-rai-bachchan-clarifies-daughter-aaradhya-bachchan-is-not-on-social-media-some-well-wisher-made-it-i-guess-for-the-love-of-me-my-husband-but-that-isnt-her/articleshow/125870740.cms",
+      "model_outputs": {
+        "bart": {
+          "summary": "Aishwarya Rai Bachchan was recently at the Red Sea Film Festival. She spoke about her presence on social media while clarifying that her daughter Aaradhya Bachchan is not onsocial media. The actress also opened up about her own limited social media engagement.",
+          "time_taken": 27.2924,
+          "summary_char_count": 260,
+          "summary_word_count": 42,
+          "compression_ratio": 0.0784,
+          "novelty_score": 12.82,
+          "words_per_sec": 1.54
+        },
+        "pegasus": {
+          "summary": "Aishwarya Rai Bachchan was recently at the Red Sea Film Festival .<n>She spoke about her career, journey and more .<n>Actress clarified that her daughter Aaradhya Bachchan is not on social media .",
+          "time_taken": 33.2466,
+          "summary_char_count": 196,
+          "summary_word_count": 32,
+          "compression_ratio": 0.0591,
+          "novelty_score": 16.13,
+          "words_per_sec": 0.96
+        }
+      }
+    },
+    {
+      "title": "Akshaye Khanna 'Fa9la' viral dance: Virat Kohli and Rohit Sharma did \u2018Dhurandhar\u2019s iconic step before it became a trend - Watch | - The Times of India",
+      "source": "timesofindia.indiatimes.com",
+      "original_char_count": 2329,
+      "original_word_count": 381,
+      "url": "https://timesofindia.indiatimes.com/entertainment/hindi/bollywood/news/akshaye-khanna-fa9la-viral-dance-virat-kohli-and-rohit-sharma-did-dhurandhars-iconic-step-before-it-became-a-trend-watch/articleshow/125959604.cms",
+      "model_outputs": {
+        "bart": {
+          "summary": "Virat Kohli and Rohit Sharma\u2019s viral reel is from their 2024 T20 World Cup victory. The reel features Virat, as well as Rohit, breaking into an impromptu dance choreography. Akshaye Khanna plays the antagonist in the film.",
+          "time_taken": 21.6697,
+          "summary_char_count": 222,
+          "summary_word_count": 37,
+          "compression_ratio": 0.0953,
+          "novelty_score": 13.89,
+          "words_per_sec": 1.71
+        },
+        "pegasus": {
+          "summary": "Virat and Rohit Sharma performed iconic steps before Akshaye Khanna's 'Fa9la' song .<n>\u2018Dhurandhar\u2019 broke several box office records within days of its release .<n>\u2018Dhurandhar\u2019 is a high-action-packed drama starring Virat Singh and Akshaye Khanna .",
+          "time_taken": 32.4596,
+          "summary_char_count": 248,
+          "summary_word_count": 35,
+          "compression_ratio": 0.1065,
+          "novelty_score": 58.82,
+          "words_per_sec": 1.08
+        }
+      }
+    },
+    {
+      "title": "Connor McDavid\u2019s wife, Lauren Kyle launches Canada-inspired Sports Club Atelier collection | NHL News - The Times of India",
+      "source": "timesofindia.indiatimes.com",
+      "original_char_count": 2510,
+      "original_word_count": 405,
+      "url": "https://timesofindia.indiatimes.com/sports/nhl/news/connor-mcdavids-wife-lauren-kyle-launches-canada-inspired-sports-club-atelier-collection/articleshow/125938792.cms",
+      "model_outputs": {
+        "bart": {
+          "summary": "Lauren Kyle, the NHL superstar Connor McDavid's wife, is heightening her Sports Club Atelier brand with a collection inspired by Canada. The price range of the collection is from $47 to $475, and it features pieces such as a high-neck knit zip-up, knit puffer, quilted jacket with winter-sports-themed lining.",
+          "time_taken": 27.7182,
+          "summary_char_count": 309,
+          "summary_word_count": 49,
+          "compression_ratio": 0.1231,
+          "novelty_score": 2.08,
+          "words_per_sec": 1.77
+        },
+        "pegasus": {
+          "summary": "Lauren Kyle, the NHL superstar Connor McDavid's wife, is heightening her Sports Club Atelier brand with a collection inspired by Canada .<n>The price range of the collection is from $47 to $475, and it features pieces such as a high-neck knit zip-up, knit puffer, quilted jacket with winter-sports-themed lining .<n>Lauren Kyle emphasized the line is a must-have for sporting events, and it would help fans showcase their patriotic spirit in a fashionable way .",
+          "time_taken": 46.2384,
+          "summary_char_count": 461,
+          "summary_word_count": 74,
+          "compression_ratio": 0.1837,
+          "novelty_score": 8.33,
+          "words_per_sec": 1.6
+        }
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Local Web Server for BOCK Scraper
+Local Web Server for scrapy spi
 Runs everything locally without EC2/S3 dependencies
 """
 
@@ -285,10 +285,10 @@ def index():
     """Serve the main interface"""
     return send_from_directory('.', 'index.html')
 
-@app.route('/Health Text-01.png')
+@app.route('/logo.png')
 def serve_logo():
     """Serve the logo image"""
-    return send_from_directory('.', 'Health Text-01.png')
+    return send_from_directory('.', 'logo.png')
 
 @app.route('/api/test', methods=['GET', 'POST'])
 def test_api():
@@ -1021,13 +1021,13 @@ def download_file():
 if __name__ == '__main__':
     # Initialize logs
     add_log("Local web server starting...", "info")
-    add_log("BOCK Scraper Web Interface Ready", "success")
+    add_log("scrapy spi Web Interface Ready", "success")
     add_log(f"Scraping output: {SCRAPING_OUTPUT_DIR}", "info")
     add_log(f"Text output: {TEXT_OUTPUT_DIR}", "info")
     add_log(f"Summary output: {SUMMARY_OUTPUT_DIR}", "info")
     
     print("=" * 80)
-    print("BOCK SCRAPER - LOCAL WEB INTERFACE")
+    print("SCRAPY SPI - LOCAL WEB INTERFACE")
     print("=" * 80)
     print(f"Open your browser and go to: http://localhost:5000")
     print(f"Scraping output: {SCRAPING_OUTPUT_DIR}")

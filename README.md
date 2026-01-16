@@ -1,6 +1,8 @@
-# BOCK Scraper - Local Setup Guide
+# scrapy spi - Local Setup Guide
 
-This guide will help you set up and run the BOCK Scraper system completely locally on your machine.
+![scrapy spi logo](logo.png)
+
+This guide will help you set up and run the scrapy spi system completely locally on your machine.
 
 ## Overview
 
@@ -53,7 +55,7 @@ python web_server_local.py
 You should see:
 ```
 ================================================================================
-BOCK SCRAPER - LOCAL WEB INTERFACE
+SCRAPY SPI - LOCAL WEB INTERFACE
 ================================================================================
 Open your browser and go to: http://localhost:5000
 Scraping output: scraping_output
@@ -66,7 +68,7 @@ Summary output: summary_output
 
 1. Open your web browser
 2. Go to: `http://localhost:5000`
-3. You'll see the BOCK Scraper control panel
+3. You'll see the scrapy spi control panel
 
 ## Using the Interface
 
@@ -293,5 +295,5 @@ If you encounter issues:
 5. **AI models:** Downloaded once, reused forever
 6. **Patience:** First AI run takes time, but it's worth it!
 
-Enjoy using BOCK Scraper! 🚀
+Enjoy using scrapy spi! 🚀
 

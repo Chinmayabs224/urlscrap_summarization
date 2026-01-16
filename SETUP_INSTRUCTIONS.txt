@@ -1,5 +1,5 @@
 ================================================================================
-BOCK SCRAPER - LOCAL SETUP INSTRUCTIONS
+SCRAPY SPI - LOCAL SETUP INSTRUCTIONS
 ================================================================================
 
 IMPORTANT: Install dependencies in the virtual environment!

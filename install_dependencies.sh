@@ -1,6 +1,6 @@
 #!/bin/bash
 echo "================================================================================"
-echo "Installing BOCK Scraper Dependencies in Virtual Environment"
+echo "Installing scrapy spi Dependencies in Virtual Environment"
 echo "================================================================================"
 echo ""
 
